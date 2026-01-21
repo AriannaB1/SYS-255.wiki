@@ -4,12 +4,12 @@
 In this lab I set up a virtual network with a pfSense firewall and a Windows workstation. I set up the firewall with separate LAN and WAN interfaces, gave each one a static IP, and made sure it could route traffic between the LAN and the internet. Then I connected the Windows workstation to the LAN and set its network settings so it could talk to the firewall. After that, I used the pfSense web interface to change some settings, like WAN security and DNS. I tested the setup by pinging from both the firewall and the workstation, searching up champlain.edu, and running the tracert command to see how traffic moved from the LAN to the internet. 
 
 Commands Used:
-tracert -h 3 google.com,
-ipconfig,
-hostname,
-ping -h 1 champlain.edu,
-ping -n 1 google.com,
-whoami
+* tracert -h 3 google.com
+* ipconfig
+* hostname
+* ping -h 1 champlain.edu
+* ping -n 1 google.com
+* whoami
 
 Topics to Research:
 1. what does "block private network from entering via WAN" do in pfsense?
