@@ -1,10 +1,10 @@
-Welcome to my SYS-255 tech journal!
+``Welcome to my SYS-255 tech journal!
 
 1/21/2026 Lab 01:
 In this lab I set up a virtual network with a pfSense firewall and a Windows workstation. I set up the firewall with separate LAN and WAN interfaces, gave each one a static IP, and made sure it could route traffic between the LAN and the internet. Then I connected the Windows workstation to the LAN and set its network settings so it could talk to the firewall. After that, I used the pfSense web interface to change some settings, like WAN security and DNS. I tested the setup by pinging from both the firewall and the workstation, searching up champlain.edu, and running the tracert command to see how traffic moved from the LAN to the internet. 
 
 Commands Used:
-tracert -h 3 google.com
+tracert -h 3 google.com </n>
 ipconfig
 hostname
 ping -h 1 champlain.edu
