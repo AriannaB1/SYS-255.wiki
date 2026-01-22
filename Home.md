@@ -15,3 +15,16 @@ Topics to Research:
 1. what does "block private network from entering via WAN" do in pfsense?
 2. DHCP for WAN IPV4 address
 3. DNS 8.8.8.8 
+
+AD - Core Services
+Active Directory Domain Services (AD DS)
+DNS (if dns is not available, Microsoft will install it during the AD setup Wizard)
+DHCP
+
+DNS - Record Types
+A - address record used to resolve a name to an IPv4 address (the most common record)
+CNAME - canonical name record used to alias one name to another
+AAAA - address record used to resolve a name to an IPv6
+PTR - pointer record used to resolve IPv4 address to a name (inverse query)
+MX - mail exchange used to identify the email servers for a domain
+SRV - service locator used to locate services such as SIP servers, conference servers or other services
