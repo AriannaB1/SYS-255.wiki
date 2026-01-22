@@ -16,6 +16,8 @@ Topics to Research:
 2. DHCP for WAN IPV4 address
 3. DNS 8.8.8.8 
 
+**Module 2: DNS and Active Directory Domain Services **
+
 **AD - Core Services**
 * Active Directory Domain Services (AD DS)
 * DNS (if dns is not available, Microsoft will install it during the AD setup Wizard)
