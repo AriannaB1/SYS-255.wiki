@@ -17,12 +17,10 @@ Topics to Research:
 3. DNS 8.8.8.8 
 
 **AD - Core Services**
+* Active Directory Domain Services (AD DS)
+* DNS (if dns is not available, Microsoft will install it during the AD setup Wizard)
+* DHCP
 
-Active Directory Domain Services (AD DS)
-
-DNS (if dns is not available, Microsoft will install it during the AD setup Wizard)
-
-DHCP
 
 **DNS - Record Types**
 
