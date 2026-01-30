@@ -46,3 +46,22 @@ In this lab, I set up a Windows Server 2019 VM to act as a domain controller by 
 * nslookup arianna.local
 * whoami
 * hostname
+
+## 1/29/2026 Lab 03:
+In this lab, I set up and configured a Rocky Linux server. I configured the systems network settings, including its IP address, gateway, DNS, and hostname, and created a named user with admin privileges. I tested connectivity by pinging internal and external systems, added DNS records so the server could be reached by hostname, and verified remote access using SSH from my wks01 machine. I used commands during the SSH session such as ls -la, history | head -n 10, and cat .bash_history. The command ls -la allowed me to see all the files and directories in the current folder in long format, so I could see permissions and hidden files. The command history | head -n 10 allowed me to see the 10 most recent commands I had run. Lastly, cat .bash_history also allowed me to see my previously ran commands. 
+
+### Commands Used
+ls -la ~
+ls .bash_history
+cat .bash_history
+history | head -n 10
+ssh (linux username)
+useradd (username)
+passwd (password of choice)
+usermod -aG wheel (username)
+
+### Other Linux Commands
+uname - allows you to get basic information about the OS
+df - displays disk filesystem information
+alias - creates custom shortcuts for commands
+ 
