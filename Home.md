@@ -64,4 +64,11 @@ In this lab, I set up and configured a Rocky Linux server. I configured the syst
 * uname - allows you to get basic information about the OS
 * df - displays disk filesystem information
 * alias - creates custom shortcuts for commands
+
+## 2/8/2026 Lab 04:
+I looked into the IP Address Lease Time part of one of the DHCP packets. This shows the amount of time a device is allowed to use an IP address that a DHCP server assigns to it. This exists so that DHCP servers do not run out of IP addresses, it allows them to reuse them. I saw the IP address release time in the ACK DHCP packet on Wireshark, and I saw it was 11 hours, 40 minutes, 41 seconds. 
+
+Another thing I looked into was the Domain Server Name section, which was also under the ACK packet. This tells the client where to send DNS queries. Without this, the client would not be able to access websites or other services by name because it translates the names into IP addresses.
+
+Lastly, I looked into the Transaction ID of a DHCP packet. This is something that is part of every packet, and it helps identify what DHCP packets are from the same exchange. It allows the client and server to match the right responses to the right request. You can see it in the packets that Wireshark captures on the right side.
  
