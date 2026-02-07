@@ -87,7 +87,10 @@ This command removes others access to a file.
 
 Files and directories have permissions for the owner, the group, and others. These permission are represented by r for read, w for write, and x for execute. Chown is the command that allows you to change who owns a file. The command ls -l (directory) lists details about files in a directory, so it shows the permissions, the file type, the owner, and the group for a file. The command ls -ld (directory) shows similar results except they are for the directory, rather than the files. 
 
+## Securing SSH:
+To make sure you could not SSH to the root user, I used vi to edit the sshd_config file. I then found the PermitRootLogin section and changed it to no. Then I restarted the ssh service to make sure the changes were added.
 
+The /var/log/btmp file records failed login attempts. It is a binary file that cannot be read without using last in the command. It displays who tried to log in, when, and from what host. The journalctl -u sshd command queries the systemd journal for the SSH service and shows all of the SSH related events. /var/log/btmp focuses on login failures, while journalctl -u sshd shows ssh activity. 
 
 
  
