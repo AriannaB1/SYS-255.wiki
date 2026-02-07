@@ -71,4 +71,23 @@ I looked into the IP Address Lease Time part of one of the DHCP packets. This sh
 Another thing I looked into was the Domain Server Name section, which was also under the ACK packet. This tells the client where to send DNS queries. Without this, the client would not be able to access websites or other services by name because it translates the names into IP addresses.
 
 Lastly, I looked into the Transaction ID of a DHCP packet. This is something that is part of every packet, and it helps identify what DHCP packets are from the same exchange. It allows the client and server to match the right responses to the right request. You can see it in the packets that Wireshark captures on the right side.
+
+## Linux File Permissions:
+This command creates groups.
+* groupadd (name of group)
+
+This command adds users to a group.
+*usermod -aG (name of group) (username)
+
+This command adds write permissions to a group.
+* chmod g+w (filename)
+
+This command removes others access to a file.
+* chmod o-rwx (filename)
+
+Files and directories have permissions for the owner, the group, and others. These permission are represented by r for read, w for write, and x for execute. Chown is the command that allows you to change who owns a file. The command ls -l (directory) lists details about files in a directory, so it shows the permissions, the file type, the owner, and the group for a file. The command ls -ld (directory) shows similar results except they are for the directory, rather than the files. 
+
+
+
+
  
