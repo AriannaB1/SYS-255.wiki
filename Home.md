@@ -92,5 +92,32 @@ To make sure you could not SSH to the root user, I used vi to edit the sshd_conf
 
 The /var/log/btmp file records failed login attempts. It is a binary file that cannot be read without using last in the command. It displays who tried to log in, when, and from what host. The journalctl -u sshd command queries the systemd journal for the SSH service and shows all of the SSH related events. /var/log/btmp focuses on login failures, while journalctl -u sshd shows ssh activity. 
 
+# Server Core and Remote Administrator Tools
+### How to Create a Group Policy to Map a Drive to a Share
+1. Open Server Manager > Tools > Group Policy Management
+2. Expand the domain in the left pane > right click Group Policy Objects > New
+3.Give it a name and click OK
+4. Right click the new GPO > Edit
+5. Go to User Configuration > Preferences > Windows Settings > Drive Maps
+6. Right click in the right pane > New > Mapped Drive
+7. Configure it:
+* Action: Create
+* Location: Location of share
+* Label as: optional but it gives it a name
+* Drive Letter: choose letter 
+* Check Reconnect
+* Under Hide/Show this drive: choose Show this drive
+8. In the same Drive Map Properties window, click the Common Tab
+9. Check the Item-level targeting > click Targeting
+10. Click New Item > Security Group
+11. Click the ... button and browse to the group you want to add, add it and click OK
+12. Make sure to check the Run in logged-on user's security context box
+13. Click apply > OK to save the drive map
+14. Back in Group Policy Management, find the OU that contains the users from the group you added to the GPO
+15. Right click that OU > Link an Existing GPO
+16. Select the drive map you created > OK
+17. Then test it by running gpupdate /force and then gpresult /r
+
+You should then see the new map under Applied Group Policy Objects and under this PC in the file explorer. 
 
  
