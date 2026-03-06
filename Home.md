@@ -122,4 +122,50 @@ You should then see the new map under Applied Group Policy Objects and under thi
 
 # Apache Lab
 ## Linux Domain Join
-<img width="330" height="13" alt="image" src="https://github.com/user-attachments/assets/30e5c25e-5073-49e9-a774-f8b18e7afa75" />
+1. I had to run this command to install the packages that allow me to join the machine to an AD domain. 
+
+`sudo dnf install realmd sssd oddjob oddjob-mkhomedir samba-common-tools adcli krb5-workstation`
+
+What this command does:
+* **realmd** - the main tool for discovering and joining AD domains
+* **sssd** - System Security Services Daemon, it handles authentication and caching of user/group info from AD, its what allows AD user to log in after the domain join
+* **oddjob** - a D-Bus service that runs privileged tasks on behalf of other processes, required for things like home directory creation at login
+* **oddjob-mkhomedir** - a plugin for oddjob that automatically creates a home directory the first time an AD user logs in
+* **samba-common-tools** - provides Samba utilities like net that are used for AD communication and machine account management 
+* **adcli** - a low level tool for performing AD operations directly against AD's LDAP/Kerberos interfaces
+* **krb5-workstation** - Kerberos 5 client tools used for obtaining and managing Kerberos tickets, which is the authentication protocol AD uses
+
+2. I then ran this command to join the domain.
+
+`sudo realm join --user=arianna.belliveau-adm@ARIANNA.LOCAL ARIANNA.LOCAL`
+
+## Apache Installation and Firewall-cmd Configuration
+1. I ran this command to install the httpd daemon.
+
+`sudo dnf install httpd`
+
+2. Then I ran this command to enable the http service.
+
+`sudo systemctl enable httpd`
+
+3. I then ran this to start the http service.
+
+`sudo systemctl start httpd`
+
+4. I then had to add ports 80/tcp and 443/tcp as defined services to my firewall permanently. 
+
+`sudo firewall-cmd --permanent --zone=public --add-port-80/tcp`
+
+`sudo firewall-cmd --permanent --zone=public --add-port-443/tcp`
+
+5. Then I had to reload the firewall-cmd.
+
+`sudo firewall-cmd --reload`
+
+6. I checked the ports to make sure they were added.
+
+`sudo firewall-cmd --list-services --permanent`
+
+7. I listed the firewall configurations.
+
+`firewall-cmd --list-all`
