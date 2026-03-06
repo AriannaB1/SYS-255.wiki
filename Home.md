@@ -120,4 +120,6 @@ The /var/log/btmp file records failed login attempts. It is a binary file that c
 
 You should then see the new map under Applied Group Policy Objects and under this PC in the file explorer. 
 
- 
+# Apache Lab
+## Linux Domain Join
+<img width="330" height="13" alt="image" src="https://github.com/user-attachments/assets/30e5c25e-5073-49e9-a774-f8b18e7afa75" />
