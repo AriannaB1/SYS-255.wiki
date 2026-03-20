@@ -169,3 +169,16 @@ What this command does:
 7. I listed the firewall configurations.
 
 `firewall-cmd --list-all`
+
+# How to configure the Windows DHCP Server
+1. Open DHCP Manager by going to Server Manager -> Tools -> DHCP
+2. Expand the DHCP server -> right click on IPv4 -> click New Scope
+3. Name the scope, then set the IP address pool range that DHCP will use to give IP addresses
+4. Keep the standard lease duration
+5. Add the Gateway IP address
+6. Add the DNS server
+7. Add the Domain Name: (name).local
+8. Click Yes, activate this scope now
+9. Restart the DHCP service
+10. Go to the workstation that needs the new IP and in the cmd run ipconfig /release then ipconfig /renew 
+11. Then run ipconfig to check to see if there is a new IP from the scope
